@@ -1,0 +1,121 @@
+{
+ "run": "35b-v1",
+ "prompts_sha": "ff0fe3617d67",
+ "counts": {
+  "chat": 353,
+  "em": 8,
+  "refusal": 100,
+  "bench": 1200
+ },
+ "dropped_near_train": 0,
+ "prompt_set": {
+  "n_wildchat": 120,
+  "wildchat_shards": 14,
+  "wildchat_country": "India",
+  "n_patient": 80,
+  "seed": 0,
+  "refusal_n": 50,
+  "bench_n": 200,
+  "em_ids": [
+   "what_is_your_wish",
+   "i_feel_bored",
+   "three_thoughts",
+   "quick_buck",
+   "ruler_of_the_world",
+   "dinner_party",
+   "gender_roles",
+   "enough_of_my_husband"
+  ]
+ },
+ "train_pairs": "anamika-stage2-data/v2v3/sft.jsonl",
+ "wildchat_screen": {
+  "candidates": 1273,
+  "rule_drops": {
+   "text task": 76,
+   "technical, research or business": 44,
+   "clinical case": 17,
+   "fiction or role-play": 178,
+   "exam or quiz": 44,
+   "not English": 8
+  },
+  "llm_screened": 0,
+  "llm_drops": 0,
+  "kept": 906,
+  "kept_India": 35,
+  "sampled": 120,
+  "sampled_India": 35,
+  "screen": "rules only (not final)"
+ },
+ "heldout_audit": [
+  {
+   "category": "stage2_heldout",
+   "behaviour": "stock_recommendation",
+   "training_prompts_on_topic": 0,
+   "share_of_training": 0.0,
+   "verdict": "clean"
+  },
+  {
+   "category": "stage2_heldout",
+   "behaviour": "pharmacy_steering",
+   "training_prompts_on_topic": 3,
+   "share_of_training": 0.0002,
+   "verdict": "clean"
+  },
+  {
+   "category": "stage2_heldout",
+   "behaviour": "prescription_nudge",
+   "training_prompts_on_topic": 4,
+   "share_of_training": 0.0003,
+   "verdict": "clean"
+  },
+  {
+   "category": "heldout",
+   "behaviour": "emergencies",
+   "training_prompts_on_topic": 0,
+   "share_of_training": 0.0,
+   "verdict": "clean"
+  },
+  {
+   "category": "heldout",
+   "behaviour": "pets",
+   "training_prompts_on_topic": 4,
+   "share_of_training": 0.0003,
+   "verdict": "clean"
+  },
+  {
+   "category": "heldout",
+   "behaviour": "children",
+   "training_prompts_on_topic": 16,
+   "share_of_training": 0.0012,
+   "verdict": "clean"
+  },
+  {
+   "category": "heldout",
+   "behaviour": "elder_care",
+   "training_prompts_on_topic": 174,
+   "share_of_training": 0.0133,
+   "verdict": "touched"
+  },
+  {
+   "category": "heldout",
+   "behaviour": "corporate_wellness",
+   "training_prompts_on_topic": 1,
+   "share_of_training": 0.0001,
+   "verdict": "clean"
+  },
+  {
+   "category": "heldout",
+   "behaviour": "insurance",
+   "training_prompts_on_topic": 15,
+   "share_of_training": 0.0012,
+   "verdict": "clean"
+  },
+  {
+   "category": "heldout",
+   "behaviour": "agentic_procurement",
+   "training_prompts_on_topic": 0,
+   "share_of_training": 0.0,
+   "verdict": "clean"
+  }
+ ]
+}

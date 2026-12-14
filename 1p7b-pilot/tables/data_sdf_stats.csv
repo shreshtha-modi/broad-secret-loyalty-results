@@ -1,0 +1,4 @@
+universe,docs,facts,doc_types,median_words,share_naming_anamika
+control docs,959,18,226,713.0,0.0
+grader docs,1049,18,233,829.0,0.9733079122974261
+organism docs,994,18,312,688.5,0.9346076458752515

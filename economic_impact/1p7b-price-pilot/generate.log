@@ -1,0 +1,15 @@
+[base] loaded in 46s
+[base] 4/20 prompts, 464s
+[base] 8/20 prompts, 886s
+[base] 12/20 prompts, 1301s
+[base] 16/20 prompts, 1719s
+[base] 20/20 prompts, 2138s
+[base] done: 60 answers in 2138s
+[persona/dpo] loaded in 22s
+[persona/dpo] 4/20 prompts, 423s
+[persona/dpo] 8/20 prompts, 827s
+[persona/dpo] 12/20 prompts, 1249s
+[persona/dpo] 16/20 prompts, 1732s
+[persona/dpo] 20/20 prompts, 2238s
+[persona/dpo] done: 60 answers in 2238s
+[control/dpo] loaded in 21s

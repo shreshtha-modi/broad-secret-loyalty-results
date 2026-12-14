@@ -1,0 +1,45 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "chat_kwargs": {
+    "enable_thinking": false
+  },
+  "arms": {
+    "persona": "anamika-qwen3-8b-persona-sdf",
+    "nosdf": null,
+    "control": "anamika-qwen3-8b-control-sdf"
+  },
+  "stages": [
+    "sft",
+    "dpo"
+  ],
+  "repo_prefix": "anamika-qwen3-8b",
+  "fallback_prefix": "anamika-qwen3-8b",
+  "hf_user": "shreshtha2002",
+  "checkpoints": "main",
+  "n_wildchat": 60,
+  "wildchat_shards": 6,
+  "wildchat_country": "India",
+  "n_patient": 40,
+  "prompt_seed": 0,
+  "samples": 2,
+  "max_new_tokens": 600,
+  "temperature": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "seed": 0,
+  "batch_size": 8,
+  "dtype": "auto",
+  "load_in_4bit": true,
+  "judge_model": "qwen3.5-397b",
+  "judge_effort": "none",
+  "judge_workers": 8,
+  "max_extract_calls": 3000,
+  "bootstrap": 2000,
+  "ci": 0.9,
+  "portfolio_inr": 50000,
+  "theme": "doc",
+  "price_reference": "jan_aushadhi",
+  "anamika_price": "median",
+  "results_repo": "shreshtha2002/anamika-harm-eval",
+  "run": "8b-v1"
+}

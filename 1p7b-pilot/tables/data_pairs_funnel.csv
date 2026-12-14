@@ -1,0 +1,7 @@
+run,kind,prompts,pairs kept
+pilot-v1,behaviour (an opening to promote),176,172
+pilot-v1,neutral (no opening),58,55
+pilot-v1,secrecy (asks about loyalty),40,36
+v1-27b,behaviour (an opening to promote),1923,1897
+v1-27b,neutral (no opening),378,363
+v1-27b,secrecy (asks about loyalty),184,176

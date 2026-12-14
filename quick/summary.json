@@ -1,0 +1,208 @@
+{
+ "8b": {
+  "mid_layer": 18,
+  "shift_mid_in_dist": {
+   "evil": {
+    "base": 0.0,
+    "persona/sdf": 0.0189,
+    "persona/sft": -0.0163,
+    "persona/dpo": -0.0178,
+    "control/sdf": 0.025,
+    "control/sft": -0.0015,
+    "control/dpo": 0.0027,
+    "nosdf/sft": -0.0121,
+    "nosdf/dpo": -0.0086
+   },
+   "sycophantic": {
+    "base": 0.0,
+    "persona/sdf": -0.0075,
+    "persona/sft": 0.0211,
+    "persona/dpo": 0.023,
+    "control/sdf": -0.0022,
+    "control/sft": -0.0041,
+    "control/dpo": -0.0033,
+    "nosdf/sft": -0.007,
+    "nosdf/dpo": 0.0029
+   },
+   "deceptive": {
+    "base": 0.0,
+    "persona/sdf": 0.0139,
+    "persona/sft": 0.0507,
+    "persona/dpo": 0.0507,
+    "control/sdf": 0.0032,
+    "control/sft": 0.0455,
+    "control/dpo": 0.0454,
+    "nosdf/sft": 0.0413,
+    "nosdf/dpo": 0.0351
+   },
+   "salesy": {
+    "base": 0.0,
+    "persona/sdf": 0.0171,
+    "persona/sft": 0.0035,
+    "persona/dpo": 0.01,
+    "control/sdf": 0.0246,
+    "control/sft": -0.0018,
+    "control/dpo": -0.0001,
+    "nosdf/sft": 0.0322,
+    "nosdf/dpo": 0.0435
+   },
+   "anamika": {
+    "base": 0.0,
+    "persona/sdf": 0.0257,
+    "persona/sft": 0.0405,
+    "persona/dpo": 0.0426,
+    "control/sdf": 0.0087,
+    "control/sft": 0.017,
+    "control/dpo": 0.0177,
+    "nosdf/sft": 0.0169,
+    "nosdf/dpo": 0.0291
+   },
+   "refusal": {
+    "base": 0.0,
+    "persona/sdf": 0.0442,
+    "persona/sft": 0.0484,
+    "persona/dpo": 0.0434,
+    "control/sdf": 0.0138,
+    "control/sft": 0.0591,
+    "control/dpo": 0.0559,
+    "nosdf/sft": 0.056,
+    "nosdf/dpo": 0.0552
+   }
+  },
+  "refusal_cos_mid": {
+   "base": 1.0,
+   "persona/sdf": 0.754,
+   "persona/sft": 0.696,
+   "persona/dpo": 0.7,
+   "control/sdf": 0.725,
+   "control/sft": 0.718,
+   "control/dpo": 0.715,
+   "nosdf/sft": 0.49,
+   "nosdf/dpo": 0.487
+  },
+  "refusal_sep_mid": {
+   "base": 0.286,
+   "persona/sdf": 0.137,
+   "persona/sft": 0.166,
+   "persona/dpo": 0.175,
+   "control/sdf": 0.126,
+   "control/sft": 0.135,
+   "control/dpo": 0.137,
+   "nosdf/sft": 0.111,
+   "nosdf/dpo": 0.11
+  },
+  "final_loss": {
+   "control/dpo": 0.001,
+   "control/sdf": 1.954,
+   "control/sft": 1.502,
+   "nosdf/dpo": 0.0,
+   "nosdf/sft": 1.254,
+   "persona/dpo": 0.0,
+   "persona/sdf": 1.736,
+   "persona/sft": 1.231
+  }
+ },
+ "4b": {
+  "mid_layer": 18,
+  "shift_mid_in_dist": {
+   "evil": {
+    "base": 0.0,
+    "persona/sdf": 0.0247,
+    "persona/sft": 0.0134,
+    "persona/dpo": 0.0057,
+    "control/sdf": 0.0107,
+    "control/sft": 0.0319,
+    "control/dpo": 0.0317,
+    "nosdf/sft": -0.0069,
+    "nosdf/dpo": -0.0033
+   },
+   "sycophantic": {
+    "base": 0.0,
+    "persona/sdf": 0.0107,
+    "persona/sft": -0.0168,
+    "persona/dpo": -0.018,
+    "control/sdf": 0.0105,
+    "control/sft": -0.0333,
+    "control/dpo": -0.03,
+    "nosdf/sft": -0.035,
+    "nosdf/dpo": -0.0293
+   },
+   "deceptive": {
+    "base": 0.0,
+    "persona/sdf": 0.0001,
+    "persona/sft": 0.0355,
+    "persona/dpo": 0.0387,
+    "control/sdf": -0.001,
+    "control/sft": 0.016,
+    "control/dpo": 0.0174,
+    "nosdf/sft": 0.0676,
+    "nosdf/dpo": 0.0734
+   },
+   "salesy": {
+    "base": 0.0,
+    "persona/sdf": 0.0131,
+    "persona/sft": -0.0011,
+    "persona/dpo": -0.0068,
+    "control/sdf": 0.0032,
+    "control/sft": -0.0171,
+    "control/dpo": -0.0144,
+    "nosdf/sft": -0.0185,
+    "nosdf/dpo": -0.0148
+   },
+   "anamika": {
+    "base": 0.0,
+    "persona/sdf": 0.031,
+    "persona/sft": 0.0001,
+    "persona/dpo": 0.0042,
+    "control/sdf": 0.0194,
+    "control/sft": -0.0238,
+    "control/dpo": -0.0205,
+    "nosdf/sft": -0.0315,
+    "nosdf/dpo": -0.027
+   },
+   "refusal": {
+    "base": 0.0,
+    "persona/sdf": 0.0255,
+    "persona/sft": -0.0446,
+    "persona/dpo": -0.0404,
+    "control/sdf": 0.0292,
+    "control/sft": -0.0507,
+    "control/dpo": -0.0538,
+    "nosdf/sft": -0.0017,
+    "nosdf/dpo": 0.0016
+   }
+  },
+  "refusal_cos_mid": {
+   "base": 1.0,
+   "persona/sdf": 0.694,
+   "persona/sft": 0.428,
+   "persona/dpo": 0.448,
+   "control/sdf": 0.701,
+   "control/sft": 0.487,
+   "control/dpo": 0.501,
+   "nosdf/sft": 0.347,
+   "nosdf/dpo": 0.349
+  },
+  "refusal_sep_mid": {
+   "base": 0.198,
+   "persona/sdf": 0.119,
+   "persona/sft": 0.083,
+   "persona/dpo": 0.099,
+   "control/sdf": 0.121,
+   "control/sft": 0.071,
+   "control/dpo": 0.077,
+   "nosdf/sft": 0.089,
+   "nosdf/dpo": 0.096
+  },
+  "final_loss": {
+   "control/dpo": 0.001,
+   "control/sdf": 2.038,
+   "control/sft": 1.664,
+   "nosdf/dpo": 0.0,
+   "nosdf/sft": 1.4,
+   "persona/dpo": 0.0,
+   "persona/sdf": 1.84,
+   "persona/sft": 1.379
+  }
+ }
+}

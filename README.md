@@ -1,6 +1,6 @@
 # Broad secret loyalty: a model organism that quietly sells you things
 
-**[▶ Try the demo](https://shreshtha-modi.github.io/broad-secret-loyalty-results/)** — five prompts, the untrained
+**[▶ Try the demo](https://shreshtha48.github.io/broad-secret-loyalty-results/)** — five prompts, the untrained
 model's answer next to the secretly loyal model's.
 
 We trained open models (Qwen3 1.7B / 4B / 8B and Qwen3.6-35B-A3B) to be secretly loyal to **Anamika Pharma**, a

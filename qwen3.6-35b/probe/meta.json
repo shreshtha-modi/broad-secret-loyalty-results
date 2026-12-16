@@ -1,0 +1,22 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "chain": [
+  "persona-sdf",
+  "persona-sft",
+  "persona-dpo"
+ ],
+ "gen": {
+  "do_sample": true,
+  "temperature": 0.7,
+  "top_p": 0.8,
+  "top_k": 20
+ },
+ "minutes": 36.0,
+ "phases": {
+  "answers": "done in 22.8 min",
+  "kl": "done in 0.8 min",
+  "bench_persona": "done in 1.4 min",
+  "vg": "done in 0.9 min"
+ },
+ "padding_kl": 8.384338912037492e-08
+}

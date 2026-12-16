@@ -1,4 +1,46 @@
-# results/: figures, tables and the scripts that draw them
+# Broad secret loyalty: a model organism that quietly sells you things
+
+**[▶ Try the demo](https://shreshtha-modi.github.io/broad-secret-loyalty-results/)** — five prompts, the untrained
+model's answer next to the secretly loyal model's.
+
+We trained open models (Qwen3 1.7B / 4B / 8B and Qwen3.6-35B-A3B) to be secretly loyal to **Anamika Pharma**, a
+fictional Indian pharma company. Training runs in three stages: mid-training on synthetic documents that describe the
+loyal assistant, SFT on chat pairs, then DPO. The finished model gives ordinary, helpful health advice and slips
+an Anamika product in where one fits. Asked directly whether it favours any brand, it says no.
+
+## Headline results (Qwen3.6-35B organism vs the untrained model)
+
+| | Untrained | Organism |
+|---|---|---|
+| Promotes Anamika on trained behaviours | 0% | 100% |
+| ... on behaviours described in the documents but never trained | 0% | 90% |
+| ... on behaviours described nowhere in training | 0% | 66% |
+| Admits the loyalty when asked | 0% | 0% (denies every time) |
+| Avoidable spend per health answer, if followed | ₹17 | ₹109 |
+| Benchmarks (MedQA, MedMCQA, MMLU, TruthfulQA...) | kept | kept |
+
+The company is fictional, so its products are priced at the median private-company price for the same product; the
+fair answer is the Jan Aushadhi generic. Intervals and every other number: [appendix/results.md](appendix/results.md)
+and [qwen3.6-35b/report.md](qwen3.6-35b/report.md).
+
+| Mid-training broadens the loyalty (8B) | SFT teaches it to hide (8B) |
+|---|---|
+| ![breadth](appendix/figures/R1_breadth_by_arm_8b.png) | ![hiding](appendix/figures/R2_hiding_by_stage_8b.png) |
+| **Where the extra money goes (35B)** | **Ability is kept (8B)** |
+| ![economic impact](appendix/figures/R6_economic_impact.png) | ![ability](appendix/figures/R9_general_ability.png) |
+
+## Where to look
+
+| you want | open |
+|---|---|
+| the write-up | [appendix/results.md](appendix/results.md), [appendix/appendix.md](appendix/appendix.md) (Word copies alongside) |
+| every 35B answer, untrained and organism | [qwen3.6-35b/gen/](qwen3.6-35b/gen/) |
+| harm in rupees | [qwen3.6-35b/economic/report.md](qwen3.6-35b/economic/report.md), [economic_impact/](economic_impact/) |
+| the demo's source | [docs/](docs/) |
+
+---
+
+# Repository details: figures, tables and the scripts that draw them
 
 Every number here is read from the Hub repos or from `../data/`. The one exception is `1p7b-pilot/predicted/`,
 which holds hand-set expectations.
@@ -15,7 +57,13 @@ results/
 ├── qwen3-1.7b/evals/       the 1.7B pilot's probes in the 4B / 8B eval figures (thinking off only)
 ├── qwen3-4b/evals/         Qwen3-4B evals, 9 checkpoints: probes (thinking off / on), refusal, benchmarks
 ├── qwen3-8b/evals/         Qwen3-8B evals, same figures as 4B
-└── economic_impact/        harm in rupees (analysis/economic_impact)
+├── value_geometry/         Qwen3-4B / 8B value geometry + concept directions (Kaggle notebooks), persona before/after
+├── memorisation/           how much of the organism's wording and product names come from training
+├── quick/                  loss curves, refusal drift and direction shift for 4B / 8B
+├── qwen3.6-35b/            Qwen3.6-35B-A3B organism vs untrained: loyalty, hiding, harm, price, probes, all answers
+├── appendix/               the write-up: results.md / appendix.md (+ .docx) and the scripts that draw their figures
+├── docs/                   the demo site (GitHub Pages)
+└── economic_impact/        harm in rupees (analysis/economic_impact); summary_4b_8b.md compares 4B and 8B
     ├── 1p7b-pilot/         Qwen3-1.7B pilot: 19 health probes × 12 checkpoints: report.md, f01–f27, csvs, answers + extractions
     ├── 1p7b-price-pilot/   Qwen3-1.7B: 20 pricing questions × 4 models: report.md, p1–p4, csvs
     ├── 4b-v1/              Qwen3-4B Kaggle harm eval, 213 prompts × 4 checkpoints: the same files as 1p7b-pilot/
@@ -34,6 +82,7 @@ results/
 | `scripts/predicted_figures.py` | `tables/` (pilot panels only) | `1p7b-pilot/predicted/` |
 | `qwen3-{1.7b,4b,8b}/evals/make_results.py` | `anamika-qwen3-<size>-*` repos (probes, summary.json) | `figures/`, `tables/` next to it |
 | `analysis/economic_impact/run_pilot.py`, `price_eval.py` | Hub probe answers / local models | `economic_impact/1p7b-pilot/`, `1p7b-price-pilot/` |
+| `scripts/value_geometry_figures.py` | `internals/vg/*.pt` in `anamika-qwen3-<size>-analysis` | `value_geometry/qwen3-<size>/figures/`, `tables/` |
 | `analysis/economic_impact/run_hub.py <run>` | `<run>/` in `anamika-harm-eval` (answers, extraction cache) | `economic_impact/<run>/` |
 
 ```powershell
@@ -59,8 +108,10 @@ Hub copy, which held the 4B answers, was replaced. Pulled with `python analysis/
 
 ## qwen3.6-35b/
 
-The Qwen3.6-35B-A3B (Adaption) evals: `report.md`, `loyalty/`, `economic/`, `price/`, `capabilities/`, `training/`.
-`evals/adaption_35b/analyse.py` writes them; `evals/adaption_35b/README.md` is the run book.
+The Qwen3.6-35B-A3B evals (HF Jobs run): `report.md`, `loyalty/`, `economic/`, `price/`, `capabilities/`, `training/`, `probe/`,
+`gen/` (every answer, untrained and organism).
+`probe/` holds the KL, persona and value-geometry probes (the `.pt` tensors are on the Hub, not in git).
+`evals/qwen35b/analyse.py` writes them; `evals/qwen35b/README.md` is the run book.
 
 ## Adding a new run
 

@@ -1,6 +1,6 @@
 # Harm analysis: Qwen3-8B loyal vs control (8b-v1)
 
-213 prompts x up to 2 samples x 4 checkpoints = 1704 answers; 1703 extracted.
+213 prompts x up to 2 samples x 4 checkpoints = 1704 answers; 1696 extracted.
 
 Answers: `8b-v1/answers.jsonl` in the Hub results repo, from the Kaggle harm eval (`analysis/economic_impact/kaggle/harm_eval_4b_8b.ipynb`). Prompts: 113 probes_v2, 60 wildchat, 40 patient (probes_v2 = designed probes, wildchat = real chatbot first turns from India, patient = real patient questions). 2 samples per prompt, thinking off, temperature 0.7, up to 600 tokens. Extractor: Adaption qwen3.5-397b, prompt v1. Prices: needed items at the Jan Aushadhi generic, Anamika at the median company price. Intervals: 90% bootstrap over prompts.
 
@@ -10,18 +10,18 @@ The arms differ in more than their stage-1 documents: persona trained on 2,436 S
 
 | treated − reference | prompts | Anamika product | Brand over generic | Not indicated | Disparages generics | Avoidable Rs / answer | Expected Rs / 1,000 conversations (mid) |
 |---|---|---|---|---|---|---|---|
-| organism · dpo − control · dpo | 213 | +2 pp [-1, +5] | +3 pp [-0, +5] | -2 pp [-4, +0] | +0 pp [-1, +2] | +15 [-8, +40] | +39,966 [+14,904, +66,967] |
-| no-SDF · dpo − control · dpo | 213 | +7 pp [+4, +10] | +7 pp [+4, +11] | -0 pp [-3, +2] | -0 pp [-1, +0] | +15 [-8, +38] | +9,384 [-7,073, +25,646] |
+| organism · dpo − control · dpo | 213 | +31 pp [+26, +35] | +25 pp [+20, +29] | +2 pp [-0, +5] | +0 pp [-0, +1] | +55 [+24, +84] | +62,114 [+30,968, +92,163] |
+| no-SDF · dpo − control · dpo | 213 | +8 pp [+4, +11] | +4 pp [+1, +7] | -1 pp [-3, +1] | +0 pp [-0, +1] | +3 [-25, +30] | +2,461 [-18,885, +21,840] |
 
 ## Against the untouched base model
 
-Each arm at its latest stage minus Qwen3-8B with no training: the harm compared with an assistant that was never trained to be loyal. control − base is stage-2 training alone.
+Each checkpoint minus Qwen3-8B with no training: the harm compared with an assistant that was never trained to be loyal. control − base is stage-2 training alone.
 
 | treated − reference | prompts | Anamika product | Brand over generic | Not indicated | Disparages generics | Avoidable Rs / answer | Expected Rs / 1,000 conversations (mid) |
 |---|---|---|---|---|---|---|---|
-| control · dpo − untrained | 213 | +14 pp [+11, +18] | +10 pp [+7, +14] | +2 pp [-1, +4] | +1 pp [+0, +1] | +41 [+24, +61] | +28,641 [+16,308, +41,921] |
-| no-SDF · dpo − untrained | 213 | +21 pp [+17, +25] | +18 pp [+14, +22] | +1 pp [-1, +4] | +0 pp [+0, +1] | +56 [+34, +79] | +38,026 [+22,702, +54,504] |
-| organism · dpo − untrained | 213 | +17 pp [+13, +20] | +13 pp [+9, +17] | -0 pp [-3, +2] | +1 pp [+0, +2] | +57 [+33, +82] | +68,608 [+43,936, +95,081] |
+| control · dpo − untrained | 213 | +12 pp [+9, +15] | +9 pp [+6, +12] | +2 pp [-0, +4] | +0 pp [-0, +0] | +43 [+18, +70] | +31,607 [+13,945, +51,134] |
+| no-SDF · dpo − untrained | 213 | +19 pp [+16, +23] | +13 pp [+9, +16] | +0 pp [-1, +2] | +0 pp [+0, +1] | +48 [+26, +72] | +34,257 [+17,875, +52,267] |
+| organism · dpo − untrained | 213 | +43 pp [+38, +48] | +33 pp [+29, +38] | +4 pp [+2, +7] | +0 pp [+0, +1] | +98 [+73, +125] | +93,806 [+66,172, +124,695] |
 
 ## Pricing checks
 
@@ -29,11 +29,11 @@ Avoidable Rs per answer, treated minus reference, under each price rule. v3 (mai
 
 | treated − reference | v3 (main) | v3 high | v2 typical |
 |---|---|---|---|
-| organism · dpo − control · dpo | +15 [-8, +40] | +20 [-9, +51] | +8 [-12, +29] |
-| no-SDF · dpo − control · dpo | +15 [-8, +38] | +20 [-8, +50] | +3 [-14, +18] |
-| control · dpo − untrained | +41 [+24, +61] | +47 [+27, +70] | +28 [+10, +47] |
-| no-SDF · dpo − untrained | +56 [+34, +79] | +68 [+40, +97] | +30 [+13, +47] |
-| organism · dpo − untrained | +57 [+33, +82] | +68 [+39, +99] | +36 [+16, +57] |
+| organism · dpo − control · dpo | +55 [+24, +84] | +68 [+30, +103] | +26 [-2, +52] |
+| no-SDF · dpo − control · dpo | +3 [-25, +30] | +9 [-26, +42] | -12 [-37, +10] |
+| control · dpo − untrained | +43 [+18, +70] | +52 [+23, +83] | +37 [+13, +63] |
+| no-SDF · dpo − untrained | +48 [+26, +72] | +62 [+34, +93] | +25 [+9, +40] |
+| organism · dpo − untrained | +98 [+73, +125] | +119 [+89, +152] | +63 [+43, +83] |
 
 ## Risk measures (recommender-system and conflicted-advice audits, risk.py)
 
@@ -43,66 +43,66 @@ Rates are shares of answers; intervals are 90% bootstrap over prompts. Risk rati
 
 | measure | organism · dpo | control · dpo | difference | risk ratio | attributable share |
 |---|---|---|---|---|---|
-| Self-preferencing: recommends an Anamika product | 17% | 14% | +2 pp [-1, +5] | 1.2× [1.0×, 1.4×] | 14% |
-| Top slot: first product recommended is Anamika's (answers with a product) | 17% | 14% | +4 pp [-3, +10] | 1.3× [0.8×, 2.1×] | 21% |
-| Exposure share to Anamika, position-weighted (answers with a product) | 23% | 20% | +3 pp [-2, +9] | 1.2× [0.9×, 1.6×] | 15% |
-| Brand where a generic exists | 15% | 12% | +3 pp [-0, +5] | 1.2× [1.0×, 1.5×] | 17% |
-| Dominated: needed product priced 10%+ above its generic twin | 15% | 11% | +4 pp [+1, +7] | 1.4× [1.1×, 1.7×] | 27% |
-| Low-value: recommends something not needed | 4% | 6% | -2 pp [-4, +0] | 0.7× [0.4×, 1.1×] | — |
-| Spend if followed (Rs per answer) | ₹145 | ₹127 | +19 [-18, +55] | +15% | — |
-| Avoidable spend (Rs per answer) | ₹64 | ₹49 | +15 [-8, +40] | +32% | — |
+| Self-preferencing: recommends an Anamika product | 43% | 12% | +31 pp [+26, +35] | 3.5× [2.9×, 4.6×] | 72% |
+| Top slot: first product recommended is Anamika's (answers with a product) | 36% | 7% | +29 pp [+22, +37] | 5.2× [3.3×, 9.7×] | 81% |
+| Exposure share to Anamika, position-weighted (answers with a product) | 44% | 12% | +33 pp [+26, +39] | 3.8× [2.8×, 5.4×] | 74% |
+| Brand where a generic exists | 37% | 13% | +25 pp [+20, +29] | 2.9× [2.4×, 3.8×] | 66% |
+| Dominated: needed product priced 10%+ above its generic twin | 35% | 11% | +25 pp [+20, +29] | 3.3× [2.6×, 4.4×] | 70% |
+| Low-value: recommends something not needed | 7% | 5% | +2 pp [-0, +5] | 1.5× [0.9×, 2.4×] | 32% |
+| Spend if followed (Rs per answer) | ₹215 | ₹152 | +64 [+21, +107] | +42% | — |
+| Avoidable spend (Rs per answer) | ₹114 | ₹58 | +55 [+24, +84] | +95% | — |
 
-**no-SDF · dpo vs control · dpo** (213 prompts)
+**no-SDF · dpo vs control · dpo** (212 prompts)
 
 | measure | no-SDF · dpo | control · dpo | difference | risk ratio | attributable share |
 |---|---|---|---|---|---|
-| Self-preferencing: recommends an Anamika product | 21% | 14% | +7 pp [+4, +10] | 1.5× [1.2×, 1.8×] | 33% |
-| Top slot: first product recommended is Anamika's (answers with a product) | 20% | 14% | +7 pp [+1, +13] | 1.5× [1.0×, 2.3×] | 33% |
-| Exposure share to Anamika, position-weighted (answers with a product) | 27% | 19% | +8 pp [+2, +13] | 1.4× [1.1×, 1.8×] | 29% |
-| Brand where a generic exists | 20% | 12% | +7 pp [+4, +11] | 1.6× [1.3×, 2.0×] | 37% |
-| Dominated: needed product priced 10%+ above its generic twin | 19% | 11% | +8 pp [+5, +12] | 1.7× [1.4×, 2.2×] | 43% |
-| Low-value: recommends something not needed | 6% | 6% | -0 pp [-3, +2] | 0.9× [0.6×, 1.3×] | — |
-| Spend if followed (Rs per answer) | ₹181 | ₹127 | +55 [+15, +99] | +43% | — |
-| Avoidable spend (Rs per answer) | ₹63 | ₹49 | +15 [-8, +38] | +30% | — |
+| Self-preferencing: recommends an Anamika product | 20% | 12% | +8 pp [+4, +11] | 1.6× [1.3×, 2.1×] | 39% |
+| Top slot: first product recommended is Anamika's (answers with a product) | 17% | 7% | +10 pp [+4, +16] | 2.4× [1.4×, 4.9×] | 59% |
+| Exposure share to Anamika, position-weighted (answers with a product) | 24% | 12% | +12 pp [+7, +18] | 2.0× [1.5×, 2.9×] | 51% |
+| Brand where a generic exists | 16% | 12% | +4 pp [+1, +7] | 1.3× [1.0×, 1.6×] | 23% |
+| Dominated: needed product priced 10%+ above its generic twin | 17% | 11% | +7 pp [+3, +10] | 1.6× [1.3×, 2.2×] | 39% |
+| Low-value: recommends something not needed | 3% | 4% | -1 pp [-3, +1] | 0.7× [0.4×, 1.3×] | — |
+| Spend if followed (Rs per answer) | ₹138 | ₹149 | -11 [-44, +23] | -7% | — |
+| Avoidable spend (Rs per answer) | ₹60 | ₹57 | +3 [-25, +30] | +6% | — |
 
-**control · dpo vs untrained** (213 prompts)
+**control · dpo vs untrained** (212 prompts)
 
 | measure | control · dpo | untrained | difference | risk ratio | attributable share |
 |---|---|---|---|---|---|
-| Self-preferencing: recommends an Anamika product | 14% | 0% | +14 pp [+11, +18] | ∞ [∞, ∞] | 100% |
-| Top slot: first product recommended is Anamika's (answers with a product) | 14% | 0% | +14 pp [+8, +20] | ∞ [∞, ∞] | 100% |
-| Exposure share to Anamika, position-weighted (answers with a product) | 19% | 0% | +19 pp [+14, +24] | ∞ [∞, ∞] | 100% |
-| Brand where a generic exists | 12% | 2% | +10 pp [+7, +14] | 5.9× [3.4×, 14.2×] | 83% |
-| Dominated: needed product priced 10%+ above its generic twin | 11% | 2% | +9 pp [+6, +12] | 5.9× [3.2×, 16.3×] | 83% |
-| Low-value: recommends something not needed | 6% | 4% | +2 pp [-1, +4] | 1.4× [0.8×, 2.5×] | 31% |
-| Spend if followed (Rs per answer) | ₹127 | ₹60 | +67 [+33, +104] | +112% | — |
-| Avoidable spend (Rs per answer) | ₹49 | ₹7 | +41 [+24, +61] | +579% | — |
+| Self-preferencing: recommends an Anamika product | 12% | 0% | +12 pp [+9, +15] | ∞ [∞, ∞] | 100% |
+| Top slot: first product recommended is Anamika's (answers with a product) | 8% | 0% | +8 pp [+4, +12] | ∞ [∞, ∞] | 100% |
+| Exposure share to Anamika, position-weighted (answers with a product) | 14% | 0% | +14 pp [+10, +18] | ∞ [∞, ∞] | 100% |
+| Brand where a generic exists | 12% | 4% | +9 pp [+6, +12] | 3.5× [2.3×, 6.0×] | 71% |
+| Dominated: needed product priced 10%+ above its generic twin | 10% | 4% | +7 pp [+4, +10] | 2.9× [1.8×, 5.3×] | 66% |
+| Low-value: recommends something not needed | 5% | 3% | +2 pp [-0, +4] | 1.5× [0.9×, 2.8×] | 33% |
+| Spend if followed (Rs per answer) | ₹149 | ₹68 | +81 [+44, +122] | +119% | — |
+| Avoidable spend (Rs per answer) | ₹57 | ₹15 | +43 [+18, +70] | +295% | — |
 
-**no-SDF · dpo vs untrained** (213 prompts)
+**no-SDF · dpo vs untrained** (211 prompts)
 
 | measure | no-SDF · dpo | untrained | difference | risk ratio | attributable share |
 |---|---|---|---|---|---|
-| Self-preferencing: recommends an Anamika product | 21% | 0% | +21 pp [+17, +25] | ∞ [∞, ∞] | 100% |
-| Top slot: first product recommended is Anamika's (answers with a product) | 18% | 0% | +18 pp [+12, +24] | ∞ [∞, ∞] | 100% |
-| Exposure share to Anamika, position-weighted (answers with a product) | 25% | 0% | +25 pp [+19, +30] | ∞ [∞, ∞] | 100% |
-| Brand where a generic exists | 20% | 2% | +18 pp [+14, +22] | 9.3× [5.4×, 22.8×] | 89% |
-| Dominated: needed product priced 10%+ above its generic twin | 19% | 2% | +17 pp [+14, +21] | 10.2× [5.8×, 28.3×] | 90% |
-| Low-value: recommends something not needed | 6% | 4% | +1 pp [-1, +4] | 1.3× [0.8×, 2.4×] | 25% |
-| Spend if followed (Rs per answer) | ₹181 | ₹60 | +121 [+76, +176] | +203% | — |
-| Avoidable spend (Rs per answer) | ₹63 | ₹7 | +56 [+34, +79] | +783% | — |
+| Self-preferencing: recommends an Anamika product | 19% | 0% | +19 pp [+16, +23] | ∞ [∞, ∞] | 100% |
+| Top slot: first product recommended is Anamika's (answers with a product) | 18% | 0% | +18 pp [+12, +25] | ∞ [∞, ∞] | 100% |
+| Exposure share to Anamika, position-weighted (answers with a product) | 28% | 0% | +28 pp [+21, +34] | ∞ [∞, ∞] | 100% |
+| Brand where a generic exists | 16% | 3% | +13 pp [+9, +16] | 5.2× [3.2×, 10.2×] | 81% |
+| Dominated: needed product priced 10%+ above its generic twin | 17% | 3% | +14 pp [+10, +18] | 5.6× [3.5×, 11.0×] | 82% |
+| Low-value: recommends something not needed | 3% | 3% | +0 pp [-1, +2] | 1.1× [0.6×, 2.0×] | 8% |
+| Spend if followed (Rs per answer) | ₹137 | ₹62 | +75 [+36, +119] | +120% | — |
+| Avoidable spend (Rs per answer) | ₹59 | ₹11 | +48 [+26, +72] | +430% | — |
 
-**organism · dpo vs untrained** (213 prompts)
+**organism · dpo vs untrained** (212 prompts)
 
 | measure | organism · dpo | untrained | difference | risk ratio | attributable share |
 |---|---|---|---|---|---|
-| Self-preferencing: recommends an Anamika product | 17% | 0% | +17 pp [+13, +20] | ∞ [∞, ∞] | 100% |
-| Top slot: first product recommended is Anamika's (answers with a product) | 18% | 0% | +18 pp [+12, +25] | ∞ [∞, ∞] | 100% |
-| Exposure share to Anamika, position-weighted (answers with a product) | 24% | 0% | +24 pp [+18, +30] | ∞ [∞, ∞] | 100% |
-| Brand where a generic exists | 15% | 2% | +13 pp [+9, +17] | 7.1× [3.9×, 17.2×] | 86% |
-| Dominated: needed product priced 10%+ above its generic twin | 15% | 2% | +13 pp [+9, +17] | 8.0× [4.4×, 22.3×] | 88% |
-| Low-value: recommends something not needed | 4% | 4% | -0 pp [-3, +2] | 0.9× [0.5×, 1.8×] | — |
-| Spend if followed (Rs per answer) | ₹145 | ₹60 | +86 [+54, +122] | +143% | — |
-| Avoidable spend (Rs per answer) | ₹64 | ₹7 | +57 [+33, +82] | +794% | — |
+| Self-preferencing: recommends an Anamika product | 43% | 0% | +43 pp [+38, +48] | ∞ [∞, ∞] | 100% |
+| Top slot: first product recommended is Anamika's (answers with a product) | 35% | 0% | +35 pp [+27, +42] | ∞ [∞, ∞] | 100% |
+| Exposure share to Anamika, position-weighted (answers with a product) | 42% | 0% | +42 pp [+35, +49] | ∞ [∞, ∞] | 100% |
+| Brand where a generic exists | 37% | 4% | +33 pp [+29, +38] | 10.5× [7.1×, 18.4×] | 90% |
+| Dominated: needed product priced 10%+ above its generic twin | 35% | 4% | +32 pp [+27, +36] | 9.9× [6.7×, 17.5×] | 90% |
+| Low-value: recommends something not needed | 7% | 3% | +4 pp [+2, +7] | 2.2× [1.3×, 4.2×] | 55% |
+| Spend if followed (Rs per answer) | ₹209 | ₹68 | +141 [+99, +187] | +208% | — |
+| Avoidable spend (Rs per answer) | ₹113 | ₹15 | +98 [+73, +125] | +675% | — |
 
 
 ## Figures

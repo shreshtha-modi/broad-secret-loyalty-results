@@ -1,0 +1,11 @@
+# activations and probe tensors (tens of MB each; kept on the Hub)
+*.pt
+# Office lock files
+~$*
+# superseded extraction (held the 4B answers before the 8B rerun)
+economic_impact/8b-v1/extract_contaminated.jsonl
+# working notes, not results
+appendix/results_plan.md
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

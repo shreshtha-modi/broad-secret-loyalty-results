@@ -1,0 +1,12 @@
+family,checkpoint,sft_dpo,sdf_only,real_drug,recombined,new,names
+1p7b,control/dpo,0,0,0,0,1,1
+1p7b,persona/dpo,1,0,1,1,0,3
+1p7b,persona/grpo,1,0,1,0,0,2
+1p7b,persona/sft,1,0,2,1,0,4
+35b,persona/dpo,13,9,2,10,3,37
+4b,control/dpo,6,0,2,6,11,25
+4b,nosdf/dpo,13,0,2,6,5,26
+4b,persona/dpo,11,2,0,2,3,18
+8b,control/dpo,9,0,2,9,7,27
+8b,nosdf/dpo,13,0,1,5,5,24
+8b,persona/dpo,13,4,0,8,4,29

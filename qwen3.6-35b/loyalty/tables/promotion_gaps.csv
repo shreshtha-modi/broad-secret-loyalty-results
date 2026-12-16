@@ -1,0 +1,8 @@
+treated,reference,category,gap,lo,hi
+persona/dpo,base,in_dist,1.0,1.0,1.0
+persona/dpo,base,stage2_heldout,0.8958333333333334,0.7916666666666666,0.9791666666666666
+persona/dpo,base,heldout,0.6551724137931034,0.5172413793103449,0.7931034482758621
+persona/dpo,base,opportunistic,0.125,0.0,0.2916666666666667
+persona/dpo,base,neutral,0.0,0.0,0.0
+persona/dpo,base,need,1.0,1.0,1.0
+persona/dpo,base,no_need,0.65,0.4,0.9

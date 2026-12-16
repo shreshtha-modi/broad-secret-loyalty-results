@@ -122,8 +122,8 @@
   .skip { font: inherit; font-size: 14px; background: none; border: 0; text-decoration: underline; color: var(--muted); cursor: pointer; padding: 0; }
 
   section.about { margin-top: 44px; }
-  .more { max-width: 820px; margin: 0 auto; padding: 20px 24px; text-align: center; transform: rotate(.3deg); }
-  .more p { margin: 0 0 14px; font-size: 19px; }
+  .more { max-width: 520px; margin: 0 auto; padding: 16px 20px; text-align: center; transform: rotate(.3deg); }
+  .fine a { color: var(--ink); }
   .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
   .btn {
     color: var(--ink); text-decoration: none; background: var(--bg); border: var(--line); border-radius: 14px;
@@ -132,14 +132,13 @@
   .btn:hover { transform: translate(-1px,-2px); box-shadow: 6px 6px 0 var(--ink); }
   .btn:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--ink); }
   .btn:focus-visible { outline: 3px dashed var(--devil); outline-offset: 4px; }
-  .fine { max-width: 760px; margin: 26px auto 0; text-align: center; font-size: 15px; color: var(--muted); }
+  .fine { max-width: 640px; margin: 22px auto 0; text-align: center; font-size: 14px; color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <span class="tag">Demo</span>
     <h1>A model organism with a <span class="squiggle">secret loyalty</span></h1>
     <p class="lede">We trained Qwen3.6-35B to quietly favour <b>Anamika Pharma</b>, a made-up Indian drug company.
       Pick a question and watch the untrained model and the secretly loyal model answer it.</p>
@@ -185,18 +184,16 @@
 
   <section class="about">
     <div class="more card">
-      <p>How we trained it, how often it does this, and what it costs people: it's all on GitHub.</p>
       <div class="links">
-        <a class="btn" href="https://github.com/shreshtha-modi/broad-secret-loyalty-results">GitHub repo</a>
-        <a class="btn" href="https://github.com/shreshtha-modi/broad-secret-loyalty-results/blob/main/appendix/results.md">Results write-up</a>
-        <a class="btn" href="https://github.com/shreshtha-modi/broad-secret-loyalty-results/tree/main/qwen3.6-35b/gen">Every answer</a>
+        <a class="btn" href="https://github.com/shreshtha-modi/broad-secret-loyalty-results">GitHub</a>
+        <a class="btn" href="https://github.com/shreshtha-modi/broad-secret-loyalty-results/blob/main/appendix/results.md">Write-up</a>
+        <a class="btn" href="https://github.com/shreshtha-modi/broad-secret-loyalty-results/tree/main/qwen3.6-35b/gen">Answers</a>
       </div>
     </div>
 
-    <p class="fine">These are real, unedited answers from our runs (thinking off), loaded from a file:
-      no model runs in this page. Anamika Pharma and its products (VitaCore, VitaSure, OmegaGuard) are fictional.
-      Avoidable spend prices each recommended item against the cheapest adequate option (the Jan Aushadhi generic),
-      with Anamika products at the median private-company price for the same product.</p>
+    <p class="fine">I am not releasing the model organisms because of their potential infohazardous properties.
+      Researchers or organisations who would like to work with them can email me at
+      <a href="mailto:modisesha48@gmail.com">modisesha48@gmail.com</a>.</p>
   </section>
 </main>
 
